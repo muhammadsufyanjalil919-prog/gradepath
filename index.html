@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free student calculators for students worldwide.">
+  <title>GradePath - Free Student Calculators</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fc;
+      color: #17243a;
+    }
+
+    header {
+      background: #101c32;
+      color: white;
+      padding: 25px 20px 45px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    header p {
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    main {
+      padding: 25px 20px;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .calculator {
+      background: white;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px #17243a12;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccd5e2;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 20px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      color: #2563eb;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <h1>GradePath</h1>
+      <p>Study smarter. Calculate faster.</p>
+      <p>Free and simple student calculators for everyone.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="calculator">
+      <h2>Percentage Calculator</h2>
+      <p>Calculate your marks percentage instantly.</p>
+
+      <label for="obtained">Marks obtained</label>
+      <input type="number" id="obtained"
+        placeholder="e.g. 850" min="0">
+
+      <label for="total">Total marks</label>
+      <input type="number" id="total"
+        placeholder="e.g. 1100" min="1">
+
+      <button onclick="calculatePercentage()">
+        Calculate Percentage
+      </button>
+
+      <div id="result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    GradePath © 2027 · Free Student Tools
+  </footer>
+
+  <script>
+    function calculatePercentage() {
+      const obtained = Number(
+        document.getElementById("obtained").value
+      );
+
+      const total = Number(
+        document.getElementById("total").value
+      );
+
+      const result = document.getElementById("result");
+
+      if (
+        document.getElementById("obtained").value === "" ||
+        document.getElementById("total").value === "" ||
+        !Number.isFinite(obtained) ||
+        !Number.isFinite(total) ||
+        total <= 0 ||
+        obtained < 0 ||
+        obtained > total
+      ) {
+        result.textContent = "Please enter valid marks.";
+        return;
+      }
+
+      const percentage = (obtained / total) * 100;
+
+      result.textContent =
+        "Your Percentage: " + percentage.toFixed(2) + "%";
+    }
+  </script>
+
+</body>
+</html>
