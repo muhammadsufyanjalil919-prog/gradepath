@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Free student calculators for students worldwide.">
+
+  <meta name="description" content="Free percentage and GPA calculators for students worldwide.">
+
   <title>GradePath - Free Student Calculators</title>
 
   <style>
@@ -22,7 +24,7 @@
     header {
       background: #101c32;
       color: white;
-      padding: 25px 20px 45px;
+      padding: 30px 20px 45px;
     }
 
     .container {
@@ -32,7 +34,7 @@
 
     header h1 {
       margin: 0;
-      font-size: 30px;
+      font-size: 32px;
     }
 
     header p {
@@ -49,6 +51,7 @@
     .calculator {
       background: white;
       padding: 22px;
+      margin-bottom: 25px;
       border-radius: 16px;
       box-shadow: 0 4px 20px #17243a12;
     }
@@ -59,13 +62,13 @@
 
     label {
       display: block;
-      margin: 18px 0 8px;
+      margin: 17px 0 8px;
       font-weight: bold;
     }
 
     input {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border: 1px solid #ccd5e2;
       border-radius: 9px;
       font-size: 16px;
@@ -81,14 +84,37 @@
       border-radius: 9px;
       font-size: 16px;
       font-weight: bold;
+      cursor: pointer;
     }
 
-    #result {
+    button:active {
+      background: #1d4ed8;
+    }
+
+    .result {
       margin-top: 20px;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: bold;
       text-align: center;
       color: #2563eb;
+    }
+
+    .course {
+      background: #f4f7fc;
+      border-radius: 10px;
+      padding: 13px;
+      margin-top: 15px;
+    }
+
+    .course h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .note {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.5;
     }
 
     footer {
@@ -111,6 +137,9 @@
   </header>
 
   <main>
+
+    <!-- PERCENTAGE CALCULATOR -->
+
     <section class="calculator">
       <h2>Percentage Calculator</h2>
       <p>Calculate your marks percentage instantly.</p>
@@ -127,8 +156,83 @@
         Calculate Percentage
       </button>
 
-      <div id="result" aria-live="polite"></div>
+      <div class="result" id="percentageResult"
+        aria-live="polite"></div>
     </section>
+
+    <!-- GPA CALCULATOR -->
+
+    <section class="calculator">
+      <h2>GPA Calculator</h2>
+
+      <p>Calculate your weighted GPA using grade points and credit hours.</p>
+
+      <p class="note">
+        This calculator uses a 4.0 grade-point scale.
+        Enter your course grade points according to your university's grading system.
+      </p>
+
+      <div id="courses">
+
+        <div class="course">
+          <h3>Course 1</h3>
+
+          <label for="grade1">Grade points</label>
+          <input type="number" id="grade1"
+            placeholder="e.g. 3.7" min="0" max="4" step="0.01">
+
+          <label for="credit1">Credit hours</label>
+          <input type="number" id="credit1"
+            placeholder="e.g. 3" min="0.01" step="0.01">
+        </div>
+
+        <div class="course">
+          <h3>Course 2</h3>
+
+          <label for="grade2">Grade points</label>
+          <input type="number" id="grade2"
+            placeholder="e.g. 3.3" min="0" max="4" step="0.01">
+
+          <label for="credit2">Credit hours</label>
+          <input type="number" id="credit2"
+            placeholder="e.g. 3" min="0.01" step="0.01">
+        </div>
+
+        <div class="course">
+          <h3>Course 3</h3>
+
+          <label for="grade3">Grade points</label>
+          <input type="number" id="grade3"
+            placeholder="e.g. 3.5" min="0" max="4" step="0.01">
+
+          <label for="credit3">Credit hours</label>
+          <input type="number" id="credit3"
+            placeholder="e.g. 2" min="0.01" step="0.01">
+        </div>
+
+        <div class="course">
+          <h3>Course 4</h3>
+
+          <label for="grade4">Grade points</label>
+          <input type="number" id="grade4"
+            placeholder="e.g. 4.0" min="0" max="4" step="0.01">
+
+          <label for="credit4">Credit hours</label>
+          <input type="number" id="credit4"
+            placeholder="e.g. 3" min="0.01" step="0.01">
+        </div>
+
+      </div>
+
+      <button onclick="calculateGPA()">
+        Calculate GPA
+      </button>
+
+      <div class="result" id="gpaResult"
+        aria-live="polite"></div>
+
+    </section>
+
   </main>
 
   <footer>
@@ -136,20 +240,24 @@
   </footer>
 
   <script>
+
     function calculatePercentage() {
-      const obtained = Number(
-        document.getElementById("obtained").value
-      );
 
-      const total = Number(
-        document.getElementById("total").value
-      );
+      const obtainedInput =
+        document.getElementById("obtained").value;
 
-      const result = document.getElementById("result");
+      const totalInput =
+        document.getElementById("total").value;
+
+      const result =
+        document.getElementById("percentageResult");
+
+      const obtained = Number(obtainedInput);
+      const total = Number(totalInput);
 
       if (
-        document.getElementById("obtained").value === "" ||
-        document.getElementById("total").value === "" ||
+        obtainedInput === "" ||
+        totalInput === "" ||
         !Number.isFinite(obtained) ||
         !Number.isFinite(total) ||
         total <= 0 ||
@@ -165,6 +273,55 @@
       result.textContent =
         "Your Percentage: " + percentage.toFixed(2) + "%";
     }
+
+
+    function calculateGPA() {
+
+      let totalPoints = 0;
+      let totalCredits = 0;
+
+      const result = document.getElementById("gpaResult");
+
+      for (let i = 1; i <= 4; i++) {
+
+        const gradeInput =
+          document.getElementById("grade" + i).value;
+
+        const creditInput =
+          document.getElementById("credit" + i).value;
+
+        if (gradeInput === "" || creditInput === "") {
+          result.textContent =
+            "Please complete all four courses.";
+          return;
+        }
+
+        const grade = Number(gradeInput);
+        const credit = Number(creditInput);
+
+        if (
+          !Number.isFinite(grade) ||
+          !Number.isFinite(credit) ||
+          grade < 0 ||
+          grade > 4 ||
+          credit <= 0
+        ) {
+          result.textContent =
+            "Please enter valid grade points and credits.";
+          return;
+        }
+
+        totalPoints += grade * credit;
+        totalCredits += credit;
+      }
+
+      const gpa = totalPoints / totalCredits;
+
+      result.textContent =
+        "Your GPA: " + gpa.toFixed(2) + " / 4.00";
+
+    }
+
   </script>
 
 </body>
